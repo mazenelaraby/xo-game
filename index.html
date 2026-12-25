@@ -18,6 +18,36 @@
       <h1>XO<span>Game</span></h1>
       <P class="subtitle">A little friendly competition.</P>
     </header>
+    <section class="scoreboard" aria-label="Scoreboard">
+
+  <article class="score-card x-card">
+    <span class="score-symbol">X</span>
+    <span class="score-label">PLAYER X</span>
+    <strong id="score-x">0</strong>
+  </article>
+
+  <article class="score-card draw-card">
+    <span class="score-symbol">=</span>
+    <span class="score-label">DRAWS</span>
+    <strong id="score-draw">0</strong>
+  </article>
+
+  <article class="score-card o-card">
+    <span class="score-symbol">O</span>
+    <span class="score-label">PLAYER O</span>
+    <strong id="score-o">0</strong>
+  </article>
+
+</section>
+
+<section class="game-panel">
+
+  <div class="game-info">
+    <p id="status" class="status">Player X's turn</p>
+    <span id="turn-indicator" class="turn-indicator">X</span>
+  </div>
+
+</section>
   </main>
 </body>
 
