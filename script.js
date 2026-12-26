@@ -84,3 +84,39 @@ function handleCellClick(event) {
   currentPlayer = currentPlayer === "X" ? "O" : "X";
   updateTurnDisplay();
 }
+
+function restartRound() {
+  board = Array(9).fill("");
+  currentPlayer = "X";
+  gameActive = true;
+
+  cells.forEach((cell) => {
+    cell.textContent = "";
+    cell.disabled = false;
+    cell.classList.remove("x", "o", "winner");
+
+    const index = Number(cell.dataset.index);
+    const row = Math.floor(index / 3) + 1;
+    const column = (index % 3) + 1;
+
+    cell.setAttribute("aria-label", `Row ${row}, column ${column}`);
+  });
+
+  updateTurnDisplay();
+}
+
+function resetScores() {
+  scores = { X: 0, O: 0, draws: 0 };
+  updateScoreboard();
+  restartRound();
+}
+
+cells.forEach((cell) => {
+  cell.addEventListener("click", handleCellClick);
+});
+
+restartButton.addEventListener("click", restartRound);
+resetScoresButton.addEventListener("click", resetScores);
+
+updateScoreboard();
+updateTurnDisplay();
