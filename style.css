@@ -34,3 +34,81 @@ body {
 
   font-family: 'DM Sans', Arial, sans-serif;
 }
+.game {
+  width: min(100%, 470px);
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .2em;
+  margin: 0 0 9px;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 9vw, 3.6rem);
+  line-height: 1;
+  margin: 0;
+  letter-spacing: -.06em;
+}
+
+h1 span {
+  color: var(--purple);
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.score-card {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 13px 8px;
+
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.score-symbol {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.x-card .score-symbol {
+  color: var(--cyan);
+}
+
+.o-card .score-symbol {
+  color: var(--pink);
+}
+
+.draw-card .score-symbol {
+  color: var(--purple);
+}
+
+.score-label {
+  color: var(--muted);
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+
+.score-card strong {
+  font-size: 1.45rem;
+}
