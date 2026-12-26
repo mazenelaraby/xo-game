@@ -57,3 +57,17 @@ function getWinningCombination() {
       board[a] !== "" && board[a] === board[b] && board[b] === board[c],
   );
 }
+const winningCombination = getWinningCombination();
+
+if (winningCombination) {
+  gameActive = false;
+
+  winningCombination.forEach((index) => {
+    cells[index].classList.add("winning");
+  });
+
+  statusText.textContent = `Player ${currentPlayer} wins!`;
+  turnIndicator.textContent = "✓";
+
+  return;
+}
