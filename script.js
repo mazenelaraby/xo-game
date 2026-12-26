@@ -51,3 +51,9 @@ const winningCombinations = [
   [0, 4, 8],
   [2, 4, 6],
 ];
+function getWinningCombination() {
+  return winningCombinations.find(
+    ([a, b, c]) =>
+      board[a] !== "" && board[a] === board[b] && board[b] === board[c],
+  );
+}
