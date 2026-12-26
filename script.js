@@ -71,3 +71,11 @@ if (winningCombination) {
 
   return;
 }
+if (board.every((value) => value !== "")) {
+  gameActive = false;
+
+  statusText.textContent = "It's a draw!";
+  turnIndicator.textContent = "=";
+
+  return;
+}
