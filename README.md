@@ -20,4 +20,4 @@ Add a screenshot of the game here:
 
 ## Live Demo
 
-https://YOUR_USERNAME.github.io/xo-game/
+https://YOUR_mazenelaraby.github.io/xo-game/
