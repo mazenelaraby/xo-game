@@ -15,3 +15,27 @@ function updateTurnDisplay() {
 
   statusText.textContent = `Player ${currentPlayer}'s turn`;
 }
+function handleCellClick(event) {
+  const cell = event.currentTarget;
+  const index = Number(cell.dataset.index);
+
+  if (!gameActive || board[index] !== "") return;
+
+  board[index] = currentPlayer;
+
+  cell.textContent = currentPlayer;
+  cell.classList.add(currentPlayer.toLowerCase());
+  cell.disabled = true;
+
+  cell.setAttribute("aria-label", `Cell ${index + 1}: ${currentPlayer}`);
+
+  currentPlayer = currentPlayer === "X" ? "O" : "X";
+
+  updateTurnDisplay();
+}
+
+cells.forEach((cell) => {
+  cell.addEventListener("click", handleCellClick);
+});
+
+updateTurnDisplay();
