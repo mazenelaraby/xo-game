@@ -43,3 +43,44 @@ function getWinningCombination() {
       board[a] !== "" && board[a] === board[b] && board[b] === board[c],
   );
 }
+
+function handleCellClick(event) {
+  const cell = event.currentTarget;
+  const index = Number(cell.dataset.index);
+
+  if (!gameActive || board[index] !== "") return;
+
+  board[index] = currentPlayer;
+  cell.textContent = currentPlayer;
+  cell.classList.add(currentPlayer.toLowerCase());
+  cell.disabled = true;
+  cell.setAttribute("aria-label", `Cell ${index + 1}: ${currentPlayer}`);
+
+  const winningCombination = getWinningCombination();
+
+  if (winningCombination) {
+    gameActive = false;
+    scores[currentPlayer]++;
+
+    winningCombination.forEach((winningIndex) => {
+      cells[winningIndex].classList.add("winner");
+    });
+
+    statusText.textContent = `Player ${currentPlayer} wins!`;
+    turnIndicator.textContent = "✓";
+    updateScoreboard();
+    return;
+  }
+
+  if (board.every((value) => value !== "")) {
+    gameActive = false;
+    scores.draws++;
+    statusText.textContent = "It's a draw!";
+    turnIndicator.textContent = "=";
+    updateScoreboard();
+    return;
+  }
+
+  currentPlayer = currentPlayer === "X" ? "O" : "X";
+  updateTurnDisplay();
+}
