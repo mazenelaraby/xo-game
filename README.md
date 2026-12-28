@@ -16,7 +16,7 @@ A simple two-player Tic-Tac-Toe game built with HTML, CSS and JavaScript.
 
 Add a screenshot of the game here:
 
-![XO Game](<(image.png)>)
+![XO Game](image.png)
 
 ## Live Demo
 
